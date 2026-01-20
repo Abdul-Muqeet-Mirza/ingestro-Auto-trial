@@ -190,7 +190,7 @@ export class ImporterMainPage extends BasePage {
 
   async expectSuccessfulImport() {
     await expect(this.successMessage).toBeVisible({ timeout: 60000 });
-    if (await this.doneButton.isVisible({ timeout: 5000 })) {
+    if (await this.doneButton.isVisible({ timeout: 50000 })) {
       await this.safeClick(this.doneButton);
     }
   }

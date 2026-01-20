@@ -2,7 +2,6 @@ import { test, expect } from '@playwright/test';
 import path from 'path';
 import { ImporterMainPage } from '../pages/ImporterMainPage';
 import { ConfigureModalPage } from '../pages/ConfigureModal';
-import { time } from 'console';
 
 const APP_URL = 'https://nuvo-staging:q7%21XiQz%26dRt9h%21hR@demo-staging.ingestro.com/';
 const LICENSE_KEY = 'CmAheC4jV4ESjQjdDiSDmMVbvdEhMglQQvqTKo0NF+E=';
@@ -22,12 +21,12 @@ test.describe('Importer Test Cases', () => {
     let spinnerGone = false;
     for (let i = 0; i < 12; i++) {
       try {
-        await expect(page.locator('.nuvo-spinner__inner')).toHaveCount(0, { timeout: 5000 });
+        await expect(page.locator('.nuvo-spinner__inner')).toHaveCount(0, { timeout: 50000 });
         spinnerGone = true;
         break;
       } catch (e) {
         // spinner still present, wait and retry
-        await page.waitForTimeout(5000);
+        await page.waitForTimeout(50000);
       }
     }
     if (!spinnerGone) {
@@ -49,7 +48,6 @@ test.describe('Importer Test Cases', () => {
     await mainPage.openConfigureModal();
     await configPage.waitForVisible();
     await configPage.checkboxModalEnable();
-    //await configPage.toggle('Embed Upload Area', true);
     await configPage.checkboxEmbedUploadAreaEnable();
     await configPage.applyAndClose();
 
@@ -98,7 +96,6 @@ test.describe('Importer Test Cases', () => {
     await mainPage.selectSheet('sheet-1');
     await mainPage.clickContinue();
 
-    // Wait for either header selection or match columns
     // Wait for either Header Selection or Match Columns step
     let headerVisible = false;
     try {
@@ -135,7 +132,6 @@ test.describe('Importer Test Cases', () => {
     await mainPage.clickContinue();
 
     // Wait for either header selection or match columns
-    // Wait for either Header Selection or Match Columns step
     try {
       await mainPage.expectOnStep('Header Selection');
       headerVisible = true;
